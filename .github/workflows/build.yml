@@ -28,5 +28,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: tv_freedom_redirect
-          path: tv_freedom_redire
-          ct.apk
+          path: tv_freedom_redirect.apk
