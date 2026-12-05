@@ -3,20 +3,11 @@
     package="com.yandex.tv.live"
     android:versionCode="2147483647"
     android:versionName="99.9">
-
-    <uses-sdk
-        android:minSdkVersion="21"
-        android:targetSdkVersion="29" />
-
-    <application
-        android:label="TV Freedom Redirect"
-        android:allowBackup="false">
-
+    <uses-sdk android:minSdkVersion="21" android:targetSdkVersion="29" />
+    <application android:label="TV Freedom">
         <activity
             android:name=".playback.ChannelPlaybackActivity"
             android:exported="true"
-            android:excludeFromRecents="true"
-            android:noHistory="true"
             android:theme="@android:style/Theme.NoDisplay">
             <intent-filter>
                 <action android:name="yandex.intent.action.TV_CHANNEL" />
@@ -24,7 +15,5 @@
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
-
     </application>
-</manif
-  est>
+</manifest>
