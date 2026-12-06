@@ -73,7 +73,6 @@ public class ChannelPlaybackActivity extends Activity {
             }
         } catch (Exception ignored) {}
 
-        // 1. Забираем аудиофокус, чтобы плеер Zona остановил воспроизведение
         try {
             AudioManager am = (AudioManager) getSystemService(Context.AUDIO_SERVICE);
             if (am != null) {
@@ -91,7 +90,6 @@ public class ChannelPlaybackActivity extends Activity {
             }
         } catch (Exception ignored) {}
 
-        // 2. Сворачиваем текущий плеер на главный экран
         try {
             Intent homeIntent = new Intent(Intent.ACTION_MAIN);
             homeIntent.addCategory(Intent.CATEGORY_HOME);
@@ -99,7 +97,6 @@ public class ChannelPlaybackActivity extends Activity {
             startActivity(homeIntent);
         } catch (Exception ignored) {}
 
-        // 3. Очищаем фоновые процессы и пытаемся остановить плееры
         new Thread(new Runnable() {
             @Override
             public void run() {
@@ -115,14 +112,15 @@ public class ChannelPlaybackActivity extends Activity {
                 }
 
                 try {
-                    ActivityManager actMgr = (ActivityManager) getSystemService(Context.ACTIVITY_SERVICE);
-                    PackageManager pm = getPackageManager();
+                    ActivityManager actMgr = (ActivityManager) ChannelPlaybackActivity.this.getSystemService(Context.ACTIVITY_SERVICE);
+                    PackageManager pm = ChannelPlaybackActivity.this.getPackageManager();
+                    String selfPkg = ChannelPlaybackActivity.this.getPackageName();
                     if (actMgr != null && pm != null) {
                         List<ApplicationInfo> apps = pm.getInstalledApplications(0);
                         for (ApplicationInfo app : apps) {
                             String pkg = app.packageName;
                             if ((app.flags & ApplicationInfo.FLAG_SYSTEM) != 0) continue;
-                            if (pkg.equals(getPackageName())
+                            if (pkg.equals(selfPkg)
                                     || pkg.equals("ru.vrn.androidfreedomtv")
                                     || pkg.equals("com.tvcleanzer.launcher")
                                     || pkg.equals("com.mgoogle.android.gms")) {
@@ -135,18 +133,17 @@ public class ChannelPlaybackActivity extends Activity {
             }
         }).start();
 
-        // 4. Через 750 мс запускаем Телевидение Freedom
         new Handler(Looper.getMainLooper()).postDelayed(new Runnable() {
             @Override
             public void run() {
                 try {
-                    Intent launch = getPackageManager().getLaunchIntentForPackage("ru.vrn.androidfreedomtv");
+                    Intent launch = ChannelPlaybackActivity.this.getPackageManager().getLaunchIntentForPackage("ru.vrn.androidfreedomtv");
                     if (launch != null) {
                         launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-                        startActivity(launch);
+                        ChannelPlaybackActivity.this.startActivity(launch);
                     }
                 } catch (Exception ignored) {}
-                finish();
+                ChannelPlaybackActivity.this.finish();
             }
         }, 750);
     }
@@ -155,7 +152,7 @@ EOF
 
 BUILD_TOOLS=$(ls -d "$ANDROID_HOME/build-tools/"* | sort -V | tail -n 1)
 PLATFORM=$(ls -d "$ANDROID_HOME/platforms/android-"* | sort -V | tail -n 1)/android.jar
-javac -source 1.8 -target 1.8 -bootclasspath "$PLATFORM" -d build/obj app/src/main/java/com/yandex/tv/live/playback/ChannelPlaybackActivity.java
+javac -encoding UTF-8 -source 1.8 -target 1.8 -bootclasspath "$PLATFORM" -d build/obj app/src/main/java/com/yandex/tv/live/playback/ChannelPlaybackActivity.java
 "$BUILD_TOOLS/d8" --min-api 21 --lib "$PLATFORM" --output build/dex build/obj/com/yandex/tv/live/playback/*.class
 "$BUILD_TOOLS/aapt2" link -o build/apk/unsigned.apk -I "$PLATFORM" --manifest AndroidManifest.xml --min-sdk-version 21 --target-sdk-version 29
 zip -uj build/apk/unsigned.apk build/dex/classes.dex
