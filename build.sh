@@ -2,31 +2,7 @@
 set -e
 mkdir -p app/src/main/java/com/yandex/tv/live/playback build/obj build/dex build/apk
 
-cat << 'EOF' > AndroidManifest.xml
-<?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://android.com"
-    package="ru.tv.freedom.redirect"
-    android:versionCode="4"
-    android:versionName="4.0">
-
-    <uses-sdk android:minSdkVersion="21" android:targetSdkVersion="29" />
-    <uses-permission android:name="android.permission.KILL_BACKGROUND_PROCESSES" />
-
-    <application android:label="TV Freedom">
-        <activity
-            android:name="com.yandex.tv.live.playback.ChannelPlaybackActivity"
-            android:exported="true"
-            android:theme="@android:style/Theme.Translucent.NoTitleBar">
-            <intent-filter android:priority="999">
-                <action android:name="yandex.intent.action.TV_CHANNEL" />
-                <action android:name="yandex.intent.action.TV_SOURCE" />
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.DEFAULT" />
-            </intent-filter>
-        </activity>
-    </application>
-</manifest>
-EOF
+echo "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPG1hbmlmZXN0IHhtbG5zOmFuZHJvaWQ9Imh0dHA6Ly9zY2hlbWFzLmFuZHJvaWQuY29tL2Fway9yZXMvYW5kcm9pZCIKICAgIHBhY2thZ2U9InJ1LnR2LmZyZWVkb20ucmVkaXJlY3QiCiAgICBhbmRyb2lkOnZlcnNpb25Db2RlPSI0IgogICAgYW5kcm9pZDp2ZXJzaW9uTmFtZT0iNC4wIj4KICAgIDx1c2VzLXNkayBhbmRyb2lkOm1pblNka1ZlcnNpb249IjIxIiBhbmRyb2lkOnRhcmdldFNka1ZlcnNpb249IjI5IiAvPgogICAgPHVzZXMtcGVybWlzc2lvbiBhbmRyb2lkOm5hbWU9ImFuZHJvaWQucGVybWlzc2lvbi5LSUxMX0JBQ0tHUk9VTkRfUFJPQ0VTU0VTIiAvPgogICAgPGFwcGxpY2F0aW9uIGFuZHJvaWQ6bGFiZWw9IlRWIEZyZWVkb20iPgogICAgICAgIDxhY3Rpdml0eSBhbmRyb2lkOm5hbWU9ImNvbS55YW5kZXgudHYubGl2ZS5wbGF5YmFjay5DaGFubmVsUGxheWJhY2tBY3Rpdml0eSIgYW5kcm9pZDpleHBvcnRlZD0idHJ1ZSIgYW5kcm9pZDp0aGVtZT0iQGFuZHJvaWQ6c3R5bGUvVGhlbWUuVHJhbnNsdWNlbnQuTm9UaXRsZUJhciI+CiAgICAgICAgICAgIDxpbnRlbnQtZmlsdGVyIGFuZHJvaWQ6cHJpb3JpdHk9Ijk5OSI+CiAgICAgICAgICAgICAgICA8YWN0aW9uIGFuZHJvaWQ6bmFtZT0ieWFuZGV4LmludGVudC5hY3Rpb24uVFZfQ0hBTk5FTCIgLz4KICAgICAgICAgICAgICAgIDxhY3Rpb24gYW5kcm9pZDpuYW1lPSJ5YW5kZXguaW50ZW50LmFjdGlvbi5UVl9TT1VSQ0UiIC8+CiAgICAgICAgICAgICAgICA8YWN0aW9uIGFuZHJvaWQ6bmFtZT0iYW5kcm9pZC5pbnRlbnQuYWN0aW9uLk1BSU4iIC8+CiAgICAgICAgICAgICAgICA8Y2F0ZWdvcnkgYW5kcm9pZDpuYW1lPSJhbmRyb2lkLmludGVudC5jYXRlZ29yeS5ERUZBVUxUIiAvPgogICAgICAgICAgICA8L2ludGVudC1maWx0ZXI+CiAgICAgICAgPC9hY3Rpdml0eT4KICAgIDwvYXBwbGljYXRpb24+CjwvbWFuaWZlc3Q+Cg==" | base64 -d > AndroidManifest.xml
 
 cat << 'EOF' > app/src/main/java/com/yandex/tv/live/playback/ChannelPlaybackActivity.java
 package com.yandex.tv.live.playback;
