@@ -4,9 +4,13 @@ import android.app.Activity;
 import android.app.ActivityManager;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageManager;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+
+import java.util.List;
 
 public class ChannelPlaybackActivity extends Activity {
 
@@ -14,38 +18,22 @@ public class ChannelPlaybackActivity extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        // 1. Сворачиваем текущий плеер в фон
+        // 1. Сворачиваем активное видеоприложение на главный экран,
+        // чтобы Android перевёл его в фон и разрешил завершить процесс
         Intent homeIntent = new Intent(Intent.ACTION_MAIN);
         homeIntent.addCategory(Intent.CATEGORY_HOME);
         homeIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         startActivity(homeIntent);
 
-        // 2. Через 250 мс убиваем фоновые процессы плееров, удерживающих видеодекодер
+        // 2. Через 250 мс закрываем ВСЕ сторонние фоновые приложения
         new Handler(Looper.getMainLooper()).postDelayed(new Runnable() {
             @Override
             public void run() {
-                ActivityManager am = (ActivityManager) getSystemService(Context.ACTIVITY_SERVICE);
-                if (am != null) {
-                    // Завершаем известные видеоплееры (они уже в фоне, поэтому система разрешит их закрыть)
-                    String[] players = {
-                        "ru.zona.tv",
-                        "com.zona",
-                        "ru.yourok.num",
-                        "tv.lampa",
-                        "org.xbmc.kodi",
-                        "org.videolan.vlc",
-                        "com.mxtech.videoplayer.ad",
-                        "com.mxtech.videoplayer.pro",
-                        "com.google.android.youtube.tv"
-                    };
-                    for (String pkg : players) {
-                        am.killBackgroundProcesses(pkg);
-                    }
-                }
+                killAllUserApps();
             }
         }, 250);
 
-        // 3. Через 600 мс (когда декодер полностью свободен) запускаем Телевидение Freedom
+        // 3. Через 600 мс запускаем Телевидение Freedom на полностью свободном декодере
         new Handler(Looper.getMainLooper()).postDelayed(new Runnable() {
             @Override
             public void run() {
@@ -57,5 +45,32 @@ public class ChannelPlaybackActivity extends Activity {
                 finish();
             }
         }, 600);
+    }
+
+    private void killAllUserApps() {
+        ActivityManager am = (ActivityManager) getSystemService(Context.ACTIVITY_SERVICE);
+        PackageManager pm = getPackageManager();
+        if (am == null || pm == null) return;
+
+        List<ApplicationInfo> packages = pm.getInstalledApplications(0);
+        for (ApplicationInfo app : packages) {
+            String pkg = app.packageName;
+
+            // Пропускаем системные процессы Android/MediaTek
+            if ((app.flags & ApplicationInfo.FLAG_SYSTEM) != 0) {
+                continue;
+            }
+
+            // Не трогаем саму заглушку, Телевидение Freedom, лаунчер и microG
+            if (pkg.equals(getPackageName())
+                    || pkg.equals("ru.vrn.androidfreedomtv")
+                    || pkg.equals("ru.tv.freedom.redirect")
+                    || pkg.equals("com.tvcleanzer.launcher")
+                    || pkg.equals("com.mgoogle.android.gms")) {
+                continue;
+            }
+
+            am.killBackgroundProcesses(pkg);
+        }
     }
 }
