@@ -2,7 +2,7 @@
 set -e
 mkdir -p app/src/main/java/com/yandex/tv/live/playback build/obj build/dex build/apk
 
-echo "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPG1hbmlmZXN0IHhtbG5zOmFuZHJvaWQ9Imh0dHA6Ly9zY2hlbWFzLmFuZHJvaWQuY29tL2Fway9yZXMvYW5kcm9pZCIKICAgIHBhY2thZ2U9InJ1LnR2LmZyZWVkb20ucmVkaXJlY3QiCiAgICBhbmRyb2lkOnZlcnNpb25Db2RlPSI1IgogICAgYW5kcm9pZDp2ZXJzaW9uTmFtZT0iNS4wIj4KICAgIDx1c2VzLXNkayBhbmRyb2lkOm1pblNka1ZlcnNpb249IjIxIiBhbmRyb2lkOnRhcmdldFNka1ZlcnNpb249IjI5IiAvPgogICAgPHVzZXMtcGVybWlzc2lvbiBhbmRyb2lkOm5hbWU9ImFuZHJvaWQucGVybWlzc2lvbi5LSUxMX0JBQ0tHUk9VTkRfUFJPQ0VTU0VTIiAvPgogICAgPGFwcGxpY2F0aW9uIGFuZHJvaWQ6bGFiZWw9IlRWIEZyZWVkb20iPgogICAgICAgIDxhY3Rpdml0eSBhbmRyb2lkOm5hbWU9ImNvbS55YW5kZXgudHYubGl2ZS5wbGF5YmFjay5DaGFubmVsUGxheWJhY2tBY3Rpdml0eSIgYW5kcm9pZDpleHBvcnRlZD0idHJ1ZSIgYW5kcm9pZDp0aGVtZT0iQGFuZHJvaWQ6c3R5bGUvVGhlbWUuVHJhbnNsdWNlbnQuTm9UaXRsZUJhciI+CiAgICAgICAgICAgIDxpbnRlbnQtZmlsdGVyIGFuZHJvaWQ6cHJpb3JpdHk9Ijk5OSI+CiAgICAgICAgICAgICAgICA8YWN0aW9uIGFuZHJvaWQ6bmFtZT0ieWFuZGV4LmludGVudC5hY3Rpb24uVFZfQ0hBTk5FTCIgLz4KICAgICAgICAgICAgICAgIDxhY3Rpb24gYW5kcm9pZDpuYW1lPSJ5YW5kZXguaW50ZW50LmFjdGlvbi5UVl9TT1VSQ0UiIC8+CiAgICAgICAgICAgICAgICA8YWN0aW9uIGFuZHJvaWQ6bmFtZT0iYW5kcm9pZC5pbnRlbnQuYWN0aW9uLk1BSU4iIC8+CiAgICAgICAgICAgICAgICA8Y2F0ZWdvcnkgYW5kcm9pZDpuYW1lPSJhbmRyb2lkLmludGVudC5jYXRlZ29yeS5IT01FIiAvPgogICAgICAgICAgICAgICAgPGNhdGVnb3J5IGFuZHJvaWQ6bmFtZT0iYW5kcm9pZC5pbnRlbnQuY2F0ZWdvcnkuREVGQVVMVCIgLz4KICAgICAgICAgICAgPC9pbnRlbnQtZmlsdGVyPgogICAgICAgIDwvYWN0aXZpdHk+CiAgICA8L2FwcGxpY2F0aW9uPgo8L21hbmlmZXN0Pgo=" | base64 -d > AndroidManifest.xml
+echo "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPG1hbmlmZXN0IHhtbG5zOmFuZHJvaWQ9Imh0dHA6Ly9zY2hlbWFzLmFuZHJvaWQuY29tL2Fway9yZXMvYW5kcm9pZCIKICAgIHBhY2thZ2U9InJ1LnR2LmZyZWVkb20ucmVkaXJlY3QiCiAgICBhbmRyb2lkOnZlcnNpb25Db2RlPSI2IgogICAgYW5kcm9pZDp2ZXJzaW9uTmFtZT0iNi4wIj4KICAgIDx1c2VzLXNkayBhbmRyb2lkOm1pblNka1ZlcnNpb249IjIxIiBhbmRyb2lkOnRhcmdldFNka1ZlcnNpb249IjI5IiAvPgogICAgPHVzZXMtcGVybWlzc2lvbiBhbmRyb2lkOm5hbWU9ImFuZHJvaWQucGVybWlzc2lvbi5LSUxMX0JBQ0tHUk9VTkRfUFJPQ0VTU0VTIiAvPgogICAgPGFwcGxpY2F0aW9uIGFuZHJvaWQ6bGFiZWw9IlRWIEZyZWVkb20iPgogICAgICAgIDxhY3Rpdml0eSBhbmRyb2lkOm5hbWU9ImNvbS55YW5kZXgudHYubGl2ZS5wbGF5YmFjay5DaGFubmVsUGxheWJhY2tBY3Rpdml0eSIgYW5kcm9pZDpleHBvcnRlZD0idHJ1ZSIgYW5kcm9pZDp0aGVtZT0iQGFuZHJvaWQ6c3R5bGUvVGhlbWUuVHJhbnNsdWNlbnQuTm9UaXRsZUJhciI+CiAgICAgICAgICAgIDxpbnRlbnQtZmlsdGVyIGFuZHJvaWQ6cHJpb3JpdHk9Ijk5OSI+CiAgICAgICAgICAgICAgICA8YWN0aW9uIGFuZHJvaWQ6bmFtZT0ieWFuZGV4LmludGVudC5hY3Rpb24uVFZfQ0hBTk5FTCIgLz4KICAgICAgICAgICAgICAgIDxhY3Rpb24gYW5kcm9pZDpuYW1lPSJ5YW5kZXguaW50ZW50LmFjdGlvbi5UVl9TT1VSQ0UiIC8+CiAgICAgICAgICAgICAgICA8YWN0aW9uIGFuZHJvaWQ6bmFtZT0iYW5kcm9pZC5pbnRlbnQuYWN0aW9uLk1BSU4iIC8+CiAgICAgICAgICAgICAgICA8Y2F0ZWdvcnkgYW5kcm9pZDpuYW1lPSJhbmRyb2lkLmludGVudC5jYXRlZ29yeS5IT01FIiAvPgogICAgICAgICAgICAgICAgPGNhdGVnb3J5IGFuZHJvaWQ6bmFtZT0iYW5kcm9pZC5pbnRlbnQuY2F0ZWdvcnkuREVGQVVMVCIgLz4KICAgICAgICAgICAgPC9pbnRlbnQtZmlsdGVyPgogICAgICAgIDwvYWN0aXZpdHk+CiAgICA8L2FwcGxpY2F0aW9uPgo8L21hbmlmZXN0Pgo=" | base64 -d > AndroidManifest.xml
 
 cat << 'EOF' > app/src/main/java/com/yandex/tv/live/playback/ChannelPlaybackActivity.java
 package com.yandex.tv.live.playback;
@@ -32,7 +32,7 @@ public class ChannelPlaybackActivity extends Activity {
         String action = intent != null ? intent.getAction() : "";
         boolean isHome = intent != null && intent.hasCategory(Intent.CATEGORY_HOME);
 
-        // 1. Обработка кнопки ВХОД (HDMI / AV)
+        // 1. Кнопка ВХОД (HDMI / AV)
         try {
             if ("yandex.intent.action.TV_SOURCE".equals(action)) {
                 Intent wake = getPackageManager().getLaunchIntentForPackage("com.mediatek.wwtv.tvcenter");
@@ -52,33 +52,36 @@ public class ChannelPlaybackActivity extends Activity {
             }
         } catch (Exception ignored) {}
 
-        // 2. Перехватываем аудиофокус, чтобы моментально выключить звук любого плеера
+        // 2. Забираем аудиофокус, чтобы моментально выключить звук плеера
         grabAudioFocus();
 
-        // 3. Обработка кнопки ДОМОЙ: открываем TVCleanzer и закрываем все сторонние приложения
+        // 3. Кнопка ДОМОЙ: сначала закрываем приложения, затем открываем TVCleanzer и закрываем заглушку
         if (isHome) {
-            try {
-                Intent launcher = getPackageManager().getLaunchIntentForPackage("com.tvcleanzer.launcher");
-                if (launcher != null) {
-                    launcher.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
-                    startActivity(launcher);
-                }
-            } catch (Exception ignored) {}
-
-            // Небольшая пауза 200 мс, чтобы текущее приложение свернулось, затем убиваем всё
             new Thread(new Runnable() {
                 @Override
                 public void run() {
-                    try { Thread.sleep(200); } catch (Exception ignored) {}
                     killAllApps(true);
                 }
             }).start();
 
-            finish();
+            new Handler(Looper.getMainLooper()).postDelayed(new Runnable() {
+                @Override
+                public void run() {
+                    try {
+                        Intent launcher = ChannelPlaybackActivity.this.getPackageManager()
+                                .getLaunchIntentForPackage("com.tvcleanzer.launcher");
+                        if (launcher != null) {
+                            launcher.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+                            ChannelPlaybackActivity.this.startActivity(launcher);
+                        }
+                    } catch (Exception ignored) {}
+                    ChannelPlaybackActivity.this.finish();
+                }
+            }, 350);
             return;
         }
 
-        // 4. Обработка кнопки TV: сворачиваем текущий плеер, чистим память и запускаем Freedom
+        // 4. Кнопка TV: сворачиваем текущий плеер, чистим память и запускаем Freedom
         try {
             Intent homeIntent = new Intent(Intent.ACTION_MAIN);
             homeIntent.addCategory(Intent.CATEGORY_HOME);
@@ -97,7 +100,8 @@ public class ChannelPlaybackActivity extends Activity {
             @Override
             public void run() {
                 try {
-                    Intent launch = ChannelPlaybackActivity.this.getPackageManager().getLaunchIntentForPackage("ru.vrn.androidfreedomtv");
+                    Intent launch = ChannelPlaybackActivity.this.getPackageManager()
+                            .getLaunchIntentForPackage("ru.vrn.androidfreedomtv");
                     if (launch != null) {
                         launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
                         ChannelPlaybackActivity.this.startActivity(launch);
