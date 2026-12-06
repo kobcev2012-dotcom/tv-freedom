@@ -4,14 +4,17 @@
     android:versionCode="2147483647"
     android:versionName="99.9">
 
-    <uses-sdk android:minSdkVersion="21" android:targetSdkVersion="29" />
+    <uses-sdk
+        android:minSdkVersion="21"
+        android:targetSdkVersion="29" />
+
     <uses-permission android:name="android.permission.KILL_BACKGROUND_PROCESSES" />
 
     <application android:label="TV Freedom">
         <activity
             android:name=".playback.ChannelPlaybackActivity"
             android:exported="true"
-            android:theme="@android:style/Theme.NoDisplay">
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
             <intent-filter>
                 <action android:name="yandex.intent.action.TV_CHANNEL" />
                 <action android:name="android.intent.action.MAIN" />
@@ -19,4 +22,5 @@
             </intent-filter>
         </activity>
     </application>
+
 </manifest>
