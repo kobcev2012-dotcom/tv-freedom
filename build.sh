@@ -2,9 +2,156 @@
 set -e
 mkdir -p app/src/main/java/com/yandex/tv/live/playback build/obj build/dex build/apk
 
-echo "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPG1hbmlmZXN0IHhtbG5zOmFuZHJvaWQ9Imh0dHA6Ly9zY2hlbWFzLmFuZHJvaWQuY29tL2Fway9yZXMvYW5kcm9pZCIKICAgIHBhY2thZ2U9InJ1LnR2LmZyZWVkb20ucmVkaXJlY3QiCiAgICBhbmRyb2lkOnZlcnNpb25Db2RlPSIzIgogICAgYW5kcm9pZDp2ZXJzaW9uTmFtZT0iMy4wIj4KICAgIDx1c2VzLXNkayBhbmRyb2lkOm1pblNka1ZlcnNpb249IjIxIiBhbmRyb2lkOnRhcmdldFNka1ZlcnNpb249IjI5IiAvPgogICAgPGFwcGxpY2F0aW9uIGFuZHJvaWQ6bGFiZWw9IlRWIEZyZWVkb20iPgogICAgICAgIDxhY3Rpdml0eSBhbmRyb2lkOm5hbWU9ImNvbS55YW5kZXgudHYubGl2ZS5wbGF5YmFjay5DaGFubmVsUGxheWJhY2tBY3Rpdml0eSIgYW5kcm9pZDpleHBvcnRlZD0idHJ1ZSIgYW5kcm9pZDp0aGVtZT0iQGFuZHJvaWQ6c3R5bGUvVGhlbWUuTm9EaXNwbGF5Ij4KICAgICAgICAgICAgPGludGVudC1maWx0ZXIgYW5kcm9pZDpwcmlvcml0eT0iOTk5Ij4KICAgICAgICAgICAgICAgIDxhY3Rpb24gYW5kcm9pZDpuYW1lPSJ5YW5kZXguaW50ZW50LmFjdGlvbi5UVl9DSEFOTkVMIiAvPgogICAgICAgICAgICAgICAgPGFjdGlvbiBhbmRyb2lkOm5hbWU9InlhbmRleC5pbnRlbnQuYWN0aW9uLlRWX1NPVVJDRSIgLz4KICAgICAgICAgICAgICAgIDxhY3Rpb24gYW5kcm9pZDpuYW1lPSJhbmRyb2lkLmludGVudC5hY3Rpb24uTUFJTiIgLz4KICAgICAgICAgICAgICAgIDxjYXRlZ29yeSBhbmRyb2lkOm5hbWU9ImFuZHJvaWQuaW50ZW50LmNhdGVnb3J5LkRFRkFVTFQiIC8+CiAgICAgICAgICAgIDwvaW50ZW50LWZpbHRlcj4KICAgICAgICA8L2FjdGl2aXR5PgogICAgPC9hcHBsaWNhdGlvbj4KPC9tYW5pZmVzdD4K" | base64 -d > AndroidManifest.xml
+cat << 'EOF' > AndroidManifest.xml
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://android.com"
+    package="ru.tv.freedom.redirect"
+    android:versionCode="4"
+    android:versionName="4.0">
 
-echo "cGFja2FnZSBjb20ueWFuZGV4LnR2LmxpdmUucGxheWJhY2s7CgppbXBvcnQgYW5kcm9pZC5hcHAuQWN0aXZpdHk7CmltcG9ydCBhbmRyb2lkLmNvbnRlbnQuQ29tcG9uZW50TmFtZTsKaW1wb3J0IGFuZHJvaWQuY29udGVudC5JbnRlbnQ7CmltcG9ydCBhbmRyb2lkLm9zLkJ1bmRsZTsKCnB1YmxpYyBjbGFzcyBDaGFubmVsUGxheWJhY2tBY3Rpdml0eSBleHRlbmRzIEFjdGl2aXR5IHsKICAgIEBPdmVycmlkZQogICAgcHJvdGVjdGVkIHZvaWQgb25DcmVhdGUoQnVuZGxlIHNhdmVkSW5zdGFuY2VTdGF0ZSkgewogICAgICAgIHN1cGVyLm9uQ3JlYXRlKHNhdmVkSW5zdGFuY2VTdGF0ZSk7CiAgICAgICAgU3RyaW5nIGFjdGlvbiA9IGdldEludGVudCgpICE9IG51bGwgPyBnZXRJbnRlbnQoKS5nZXRBY3Rpb24oKSA6ICIiOwogICAgICAgIHRyeSB7CiAgICAgICAgICAgIGlmICgieWFuZGV4LmludGVudC5hY3Rpb24uVFZfU09VUkNFIi5lcXVhbHMoYWN0aW9uKSkgewogICAgICAgICAgICAgICAgSW50ZW50IHdha2UgPSBnZXRQYWNrYWdlTWFuYWdlcigpLmdldExhdW5jaEludGVudEZvclBhY2thZ2UoImNvbS5tZWRpYXRlay53d3R2LnR2Y2VudGVyIik7CiAgICAgICAgICAgICAgICBpZiAod2FrZSAhPSBudWxsKSB7CiAgICAgICAgICAgICAgICAgICAgd2FrZS5hZGRGbGFncyhJbnRlbnQuRkxBR19BQ1RJVklUWV9ORVdfVEFTSyk7CiAgICAgICAgICAgICAgICAgICAgc3RhcnRBY3Rpdml0eSh3YWtlKTsKICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgICAgIEludGVudCBzcmMgPSBuZXcgSW50ZW50KCk7CiAgICAgICAgICAgICAgICBzcmMuc2V0Q29tcG9uZW50KG5ldyBDb21wb25lbnROYW1lKCJjb20ubWVkaWF0ZWsud3d0di50dmNlbnRlciIsICJjb20ubWVkaWF0ZWsud3d0di50dmNlbnRlci5uYXYuaW5wdXRwYW5lbC5JbnB1dHNQYW5lbEFjdGl2aXR5IikpOwogICAgICAgICAgICAgICAgc3JjLmFkZEZsYWdzKEludGVudC5GTEFHX0FDVElWSVRZX05FV19UQVNLKTsKICAgICAgICAgICAgICAgIHN0YXJ0QWN0aXZpdHkoc3JjKTsKICAgICAgICAgICAgfSBlbHNlIHsKICAgICAgICAgICAgICAgIEludGVudCBsYXVuY2ggPSBnZXRQYWNrYWdlTWFuYWdlcigpLmdldExhdW5jaEludGVudEZvclBhY2thZ2UoInJ1LnZybi5hbmRyb2lkZnJlZWRvbXR2Iik7CiAgICAgICAgICAgICAgICBpZiAobGF1bmNoICE9IG51bGwpIHsKICAgICAgICAgICAgICAgICAgICBsYXVuY2guYWRkRmxhZ3MoSW50ZW50LkZMQUdfQUNUSVZJVFlfTkVXX1RBU0sgfCBJbnRlbnQuRkxBR19BQ1RJVklUWV9DTEVBUl9UT1ApOwogICAgICAgICAgICAgICAgICAgIHN0YXJ0QWN0aXZpdHkobGF1bmNoKTsKICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgfQogICAgICAgIH0gY2F0Y2ggKEV4Y2VwdGlvbiBpZ25vcmVkKSB7fQogICAgICAgIGZpbmlzaCgpOwogICAgfQp9Cg==" | base64 -d > app/src/main/java/com/yandex/tv/live/playback/ChannelPlaybackActivity.java
+    <uses-sdk android:minSdkVersion="21" android:targetSdkVersion="29" />
+    <uses-permission android:name="android.permission.KILL_BACKGROUND_PROCESSES" />
+
+    <application android:label="TV Freedom">
+        <activity
+            android:name="com.yandex.tv.live.playback.ChannelPlaybackActivity"
+            android:exported="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter android:priority="999">
+                <action android:name="yandex.intent.action.TV_CHANNEL" />
+                <action android:name="yandex.intent.action.TV_SOURCE" />
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>
+EOF
+
+cat << 'EOF' > app/src/main/java/com/yandex/tv/live/playback/ChannelPlaybackActivity.java
+package com.yandex.tv.live.playback;
+
+import android.app.Activity;
+import android.app.ActivityManager;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageManager;
+import android.media.AudioAttributes;
+import android.media.AudioFocusRequest;
+import android.media.AudioManager;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import java.util.List;
+
+public class ChannelPlaybackActivity extends Activity {
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        String action = getIntent() != null ? getIntent().getAction() : "";
+
+        try {
+            if ("yandex.intent.action.TV_SOURCE".equals(action)) {
+                Intent wake = getPackageManager().getLaunchIntentForPackage("com.mediatek.wwtv.tvcenter");
+                if (wake != null) {
+                    wake.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                    startActivity(wake);
+                }
+                Intent src = new Intent();
+                src.setComponent(new ComponentName(
+                        "com.mediatek.wwtv.tvcenter",
+                        "com.mediatek.wwtv.tvcenter.nav.inputpanel.InputsPanelActivity"
+                ));
+                src.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                startActivity(src);
+                finish();
+                return;
+            }
+        } catch (Exception ignored) {}
+
+        // 1. Забираем аудиофокус, чтобы плеер Zona остановил воспроизведение
+        try {
+            AudioManager am = (AudioManager) getSystemService(Context.AUDIO_SERVICE);
+            if (am != null) {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                    AudioFocusRequest req = new AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN)
+                            .setAudioAttributes(new AudioAttributes.Builder()
+                                    .setUsage(AudioAttributes.USAGE_MEDIA)
+                                    .setContentType(AudioAttributes.CONTENT_TYPE_MOVIE)
+                                    .build())
+                            .build();
+                    am.requestAudioFocus(req);
+                } else {
+                    am.requestAudioFocus(null, AudioManager.STREAM_MUSIC, AudioManager.AUDIOFOCUS_GAIN);
+                }
+            }
+        } catch (Exception ignored) {}
+
+        // 2. Сворачиваем текущий плеер на главный экран
+        try {
+            Intent homeIntent = new Intent(Intent.ACTION_MAIN);
+            homeIntent.addCategory(Intent.CATEGORY_HOME);
+            homeIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            startActivity(homeIntent);
+        } catch (Exception ignored) {}
+
+        // 3. Очищаем фоновые процессы и пытаемся остановить плееры
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                String[] heavyPlayers = {
+                    "mobi.zona", "top.rootu.lampa", "de.benzac.msx",
+                    "ru.rutube.app", "com.vk.tv", "com.mxtech.videoplayer.ad",
+                    "com.yandex.tv.ytplayer"
+                };
+                for (String pkg : heavyPlayers) {
+                    try {
+                        Runtime.getRuntime().exec(new String[]{"am", "force-stop", pkg}).waitFor();
+                    } catch (Exception ignored) {}
+                }
+
+                try {
+                    ActivityManager actMgr = (ActivityManager) getSystemService(Context.ACTIVITY_SERVICE);
+                    PackageManager pm = getPackageManager();
+                    if (actMgr != null && pm != null) {
+                        List<ApplicationInfo> apps = pm.getInstalledApplications(0);
+                        for (ApplicationInfo app : apps) {
+                            String pkg = app.packageName;
+                            if ((app.flags & ApplicationInfo.FLAG_SYSTEM) != 0) continue;
+                            if (pkg.equals(getPackageName())
+                                    || pkg.equals("ru.vrn.androidfreedomtv")
+                                    || pkg.equals("com.tvcleanzer.launcher")
+                                    || pkg.equals("com.mgoogle.android.gms")) {
+                                continue;
+                            }
+                            actMgr.killBackgroundProcesses(pkg);
+                        }
+                    }
+                } catch (Exception ignored) {}
+            }
+        }).start();
+
+        // 4. Через 750 мс запускаем Телевидение Freedom
+        new Handler(Looper.getMainLooper()).postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                try {
+                    Intent launch = getPackageManager().getLaunchIntentForPackage("ru.vrn.androidfreedomtv");
+                    if (launch != null) {
+                        launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                        startActivity(launch);
+                    }
+                } catch (Exception ignored) {}
+                finish();
+            }
+        }, 750);
+    }
+}
+EOF
 
 BUILD_TOOLS=$(ls -d "$ANDROID_HOME/build-tools/"* | sort -V | tail -n 1)
 PLATFORM=$(ls -d "$ANDROID_HOME/platforms/android-"* | sort -V | tail -n 1)/android.jar
