@@ -3,7 +3,10 @@
     package="com.yandex.tv.live"
     android:versionCode="2147483647"
     android:versionName="99.9">
+
     <uses-sdk android:minSdkVersion="21" android:targetSdkVersion="29" />
+    <uses-permission android:name="android.permission.KILL_BACKGROUND_PROCESSES" />
+
     <application android:label="TV Freedom">
         <activity
             android:name=".playback.ChannelPlaybackActivity"
